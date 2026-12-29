@@ -1,4 +1,4 @@
-// Jarvis: la parte que vive en tu hoja de cálculo
+// Termis: la parte que vive en tu hoja de cálculo
 // 1) Pega este código en Extensiones > Apps Script de una hoja nueva
 // 2) Escribe tu nombre aquí abajo y ejecuta la función "preparar" una vez
 // 3) Implementa como aplicación web

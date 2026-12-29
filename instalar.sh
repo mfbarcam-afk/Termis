@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala Jarvis en Termux. Uso: bash instalar.sh
+# Instala Termis en Termux. Uso: bash instalar.sh
 set -e
 cd "$(dirname "$0")"
 
