@@ -36,7 +36,7 @@ Conéctate al wifi, abre Termux y escribe:
 
 ```
 pkg update && pkg install git
-git clone https://github.com/mfbarcam-afk/Termis
+git clone -b spanish https://github.com/mfbarcam-afk/Termis
 cd Termis
 bash instalar.sh
 ```

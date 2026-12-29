@@ -1,5 +1,7 @@
 # Termis: un asistente personal en un móvil viejo
 
+> Versión en español. La versión en inglés está en la [rama `main`](https://github.com/mfbarcam-afk/Termis).
+
 Un bot de Telegram que corre **en tu propio móvil Android**, con un modelo de IA local, y guarda tus datos en **tu propia hoja de Google**. Sin servidores de pago.
 
 ## Qué hace
