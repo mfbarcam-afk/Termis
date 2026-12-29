@@ -1,17 +1,17 @@
-# Tu configuración. Se crea con "python configurar.py" y no se sube a GitHub
+# Your settings. Created with "python configure.py" and never uploaded to GitHub
 import json, os
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parent.parent
-DATOS = Path(os.environ.get("JARVIS_DATOS", RAIZ / "datos"))  # claves, estado y registros
-ARCHIVO = DATOS / "config.json"
+ROOT = Path(__file__).resolve().parent.parent
+DATA = Path(os.environ.get("TERMIS_DATA", ROOT / "data"))  # keys, state and logs
+FILE = DATA / "config.json"
 
-if not ARCHIVO.exists():
-    raise SystemExit("Falta la configuración. Ejecuta: python configurar.py")
+if not FILE.exists():
+    raise SystemExit("No configuration found. Run: python configure.py")
 
-_config = json.loads(ARCHIVO.read_text(encoding="utf-8"))
-TOKEN = _config["token"]    # el de tu bot, te lo da @BotFather
-MI_ID = int(_config["mi_id"])  # el único usuario al que contesta el bot
-URL = _config["url"]        # dirección de tu Apps Script
-CLAVE = _config["clave"]    # la que genera tu hoja
-MODELO = _config["modelo"]  # cualquier modelo de Ollama
+_config = json.loads(FILE.read_text(encoding="utf-8"))
+TOKEN = _config["token"]        # your bot's token, given by @BotFather
+MY_ID = int(_config["my_id"])   # the only user the bot answers to
+URL = _config["url"]            # your Apps Script address
+KEY = _config["key"]            # the one your sheet generates
+MODEL = _config["model"]        # any Ollama model

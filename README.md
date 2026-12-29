@@ -1,65 +1,67 @@
-# Termis: un asistente personal en un móvil viejo
+# Termis: a personal assistant on an old phone
 
-Un bot de Telegram que corre **en tu propio móvil Android**, con un modelo de IA local, y guarda tus datos en **tu propia hoja de Google**. Sin servidores de pago.
+A Telegram bot that runs **on your own Android phone**, with a local AI model, and stores your data in **your own Google Sheet**. No paid servers.
 
-## Qué hace
+> The Spanish version, which is the one originally built and used on a real phone, is in the [`spanish` branch](https://github.com/mfbarcam-afk/Termis/tree/spanish).
 
-| | Ejemplo de lo que le escribes |
+## What it does
+
+| | Example of what you write |
 |---|---|
-| Gastos e ingresos, con presupuestos | `me he gastado 12 en una pizza` |
-| Recordatorios, con avisos 60 y 15 minutos antes y a la hora | `recuérdame mañana a las 9 llamar a casa` |
-| Parte de la mañana: horario, deporte y recordatorios | llega solo |
-| Plan de estudio que reparte los temas en tus huecos libres | `plan de estudio` |
-| Predicción de fin de mes | `¿llego a fin de mes?` |
-| Entrenador que sube la dificultad poco a poco | `cómo voy con el deporte` |
-| Detective de hábitos: gasto, estudio y deporte | `mis hábitos` |
-| Charla con la IA | `qué es la inflación` |
+| Expenses and income, with budgets | `I spent 12 on a pizza` |
+| Reminders, with alerts 60 and 15 minutes before and on time | `remind me tomorrow at 9 to call home` |
+| Morning briefing: schedule, exercise and reminders | arrives on its own |
+| Study plan that spreads topics across your free slots | `study plan` |
+| Month-end forecast | `will I make it to the end of the month?` |
+| Trainer that raises the difficulty little by little | `how am I doing with exercise` |
+| Habit detective: spending, study and exercise | `my habits` |
+| Chat with the AI | `what is inflation` |
 
-## Cómo funciona
+## How it works
 
 ```mermaid
 flowchart LR
-    T[Tu Telegram] <--> B[Bot en tu móvil<br>Termux + Python]
-    B <--> O[IA local<br>Ollama]
-    B <--> H[Tu hoja de Google<br>Apps Script]
+    T[Your Telegram] <--> B[Bot on your phone<br>Termux + Python]
+    B <--> O[Local AI<br>Ollama]
+    B <--> H[Your Google Sheet<br>Apps Script]
 ```
 
-La idea principal: **las cuentas y las fechas las hace el código, no la IA.** El modelo solo entiende frases y conversa, y el bot pide confirmación antes de apuntar nada.
+The main idea: **sums and dates are done by the code, not by the AI.** The model only understands phrases and chats, and the bot asks for confirmation before logging anything.
 
-## Instalación
+## Installation
 
-Necesitas un Android de 64 bits (mejor con 6 GB de RAM o más), Telegram y una cuenta de Google.
+You need a 64-bit Android phone (ideally with 6 GB of RAM or more), Telegram and a Google account.
 
-**Sigue la [guía paso a paso](docs/instalacion.md).** Después mira [cómo se usa](docs/uso.md) y [cómo adaptarlo](docs/personalizar.md).
+**Follow the [step-by-step guide](docs/installation.md).** Then read [how to use it](docs/usage.md) and [how to adapt it](docs/customization.md).
 
-## Qué modelo de IA usar
+## Which AI model to use
 
-Puedes usar **cualquier modelo de [Ollama](https://ollama.com/library)** que quepa en tu móvil. Como orientación, estos son los que probé con 27 frases en español:
+You can use **any [Ollama](https://ollama.com/library) model** that fits on your phone. As a guide, these are the ones I tested with 27 phrases **in Spanish**, using the Spanish version:
 
-| Modelo | Descarga | Frases bien entendidas | Tiempo por frase |
+| Model | Download | Phrases understood | Time per phrase |
 |---|---|---|---|
-| `lfm3` | 1,1 GB | 18 de 27 | 8 s |
-| `qwen3.5:2b` | 2,7 GB | 23 de 27 | 11 s |
-| `qwen3.5:2b-q4_K_M` (recomendado) | 1,9 GB | 23 de 27 | 9 s |
+| `lfm3` | 1.1 GB | 18 of 27 | 8 s |
+| `qwen3.5:2b` | 2.7 GB | 23 of 27 | 11 s |
+| `qwen3.5:2b-q4_K_M` (recommended) | 1.9 GB | 23 of 27 | 9 s |
 
-Medido en un Xiaomi 11 Lite 5G con 7 GB de RAM. En otro móvil cambiará. Para medir el tuyo:
+Measured on a Xiaomi 11 Lite 5G with 7 GB of RAM. **The English phrases have not been measured yet**, and another phone will give different results. To measure yours:
 
 ```
-python bot/probar_ia.py nombre-del-modelo
+python bot/benchmark.py model-name
 ```
 
-## Privacidad y límites
+## Privacy and limits
 
-- La IA se ejecuta en el móvil. Tus mensajes sí pasan por **Telegram**, y tus datos se guardan en **Google Sheets**: no es todo local. Guardar los datos solo en el teléfono sería posible cambiando el código, pero hoy no está hecho.
-- El bot solo contesta a tu usuario de Telegram.
-- Tus claves se guardan en `datos/config.json`, que no se sube a GitHub.
-- Está pensado para un estudiante en España: frases, euros y hora de Madrid. Se puede personalizar según el ámbito.
-- La IA se equivoca. La predicción y el plan de estudio son orientativos.
+- The AI runs on the phone. Your messages do go through **Telegram**, and your data is stored in **Google Sheets**: not everything is local. Keeping the data only on the phone would be possible by changing the code, but it isn't done today.
+- The bot only answers your Telegram user.
+- Your keys are kept in `data/config.json`, which is not uploaded to GitHub.
+- It is designed for a student: euros, day/month dates and Madrid time by default. You can adapt it.
+- The AI makes mistakes. The forecast and the study plan are only a guide.
 
-## Proyecto de iniciación
+## A starter project
 
-- Es un proyecto de aprendizaje con el que aprender a usar tanto la IA, comparar modelos, usar la terminal con comodidad, servidores y recolectar datos propios de una manera sencilla y de manera semi-local. 
+This is a learning project: a way to learn to use AI, compare models, get comfortable with the terminal and servers, and collect your own data in a simple, semi-local way.
 
-## Créditos
+## Credits
 
-Proyecto de [mfbarcam-afk](https://github.com/mfbarcam-afk), desarrollado con ayuda de Claude (Anthropic). Licencia [MIT](LICENSE).
+A project by [mfbarcam-afk](https://github.com/mfbarcam-afk), developed with the help of Claude (Anthropic). [MIT](LICENSE) licence.
