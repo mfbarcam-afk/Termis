@@ -1,4 +1,4 @@
-# Jarvis: un asistente personal en un móvil viejo
+# Termis: un asistente personal en un móvil viejo
 
 Un bot de Telegram que corre **en tu propio móvil Android**, con un modelo de IA local, y guarda tus datos en **tu propia hoja de Google**. Sin servidores de pago.
 
