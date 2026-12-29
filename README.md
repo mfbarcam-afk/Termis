@@ -50,16 +50,16 @@ python bot/probar_ia.py nombre-del-modelo
 
 ## Privacidad y límites
 
-- La IA se ejecuta en el móvil. Tus mensajes sí pasan por **Telegram**, y tus datos se guardan en **Google Sheets**: no es todo local. (se puede hacer de forma totalmente local dejando los archivos en el telefono)
+- La IA se ejecuta en el móvil. Tus mensajes sí pasan por **Telegram**, y tus datos se guardan en **Google Sheets**: no es todo local. Guardar los datos solo en el teléfono sería posible cambiando el código, pero hoy no está hecho.
 - El bot solo contesta a tu usuario de Telegram.
 - Tus claves se guardan en `datos/config.json`, que no se sube a GitHub.
-- Está pensado para un estudiante en España: frases, euros y hora de Madrid. (se puede personalizar segun el ambito)
+- Está pensado para un estudiante en España: frases, euros y hora de Madrid. Se puede personalizar según el ámbito.
 - La IA se equivoca. La predicción y el plan de estudio son orientativos.
 
-## Proyecto de iniciacion
+## Proyecto de iniciación
 
-- Es un proyecto de aprendizaje con el que aprender a usar tanto la IA, comparar modelos, usar la terminal con comodidad, servidores y recolectar datos propios de una manera sencilla y de manera semi-local (o local dependiendo donde almacenes tus datos) 
+- Es un proyecto de aprendizaje con el que aprender a usar tanto la IA, comparar modelos, usar la terminal con comodidad, servidores y recolectar datos propios de una manera sencilla y de manera semi-local. 
 
 ## Créditos
 
-Proyecto de [mfbarcam-afk](https://github.com/mfbarcam-afk), desarrollado con ayuda de Claude (Antrophic) . Licencia [MIT](LICENSE).
+Proyecto de [mfbarcam-afk](https://github.com/mfbarcam-afk), desarrollado con ayuda de Claude (Anthropic). Licencia [MIT](LICENSE).

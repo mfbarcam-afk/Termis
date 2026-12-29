@@ -90,8 +90,13 @@ function doPost(e) {
     return salida("Orden desconocida");
   }
 
-  // El apóstrofo guarda el concepto como texto, nunca como fórmula
-  hoja.appendRow([new Date(), datos.tipo, datos.importe, "'" + datos.concepto, datos.categoria]);
+  const importe = Number(datos.importe);
+  if (!(importe > 0 && importe < 1000000)) {
+    return salida("Datos no válidos.");
+  }
+  // El apóstrofo guarda los textos como texto, nunca como fórmula
+  hoja.appendRow([new Date(), datos.tipo, importe, "'" + String(datos.concepto || ""),
+                  "'" + String(datos.categoria || "")]);
   // Tras apuntar un gasto, avisa si se acerca o supera el presupuesto
   let aviso = "";
   if (datos.tipo === "Gasto") {

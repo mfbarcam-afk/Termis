@@ -1,5 +1,5 @@
 # Pregunta tus datos, los comprueba y los guarda solo en este móvil
-import getpass, json, os, urllib.request
+import getpass, json, os, secrets, urllib.request
 from pathlib import Path
 
 DATOS = Path(os.environ.get("JARVIS_DATOS", Path(__file__).resolve().parent / "datos"))
@@ -23,26 +23,32 @@ def pedir_token():
             print("   Ese token no funciona. Cópialo entero y prueba otra vez.")
 
 
+# Te reconoce por un código de un solo uso, para que nadie más pueda colarse
 def pedir_id(token):
+    codigo = str(secrets.randbelow(900000) + 100000)
     while True:
-        input("2. Escribe 'hola' a tu bot en Telegram y después pulsa Enter aquí: ")
+        input(f"2. Escribe {codigo} a tu bot en Telegram y después pulsa Enter aquí: ")
         try:
-            respuesta = json.loads(pedir(f"https://api.telegram.org/bot{token}/getUpdates", {}))
-            mensajes = [n["message"] for n in respuesta["result"] if "message" in n]
+            respuesta = json.loads(pedir(f"https://api.telegram.org/bot{token}/getUpdates", {}))["result"]
         except Exception as error:
             print("   No he podido mirar (si el bot ya está en marcha, páralo).", error)
             continue
-        if not mensajes:
-            print("   No veo ningún mensaje todavía.")
-            continue
-        autor = mensajes[-1]["from"]
-        if input(f"   El último es de {autor.get('first_name', '?')}. ¿Eres tú? (s/n): ").strip().lower() == "s":
-            return autor["id"]
+        for novedad in respuesta:
+            mensaje = novedad.get("message", {})
+            if mensaje.get("text", "").strip() == codigo and mensaje["chat"]["type"] == "private":
+                # Marca los mensajes como leídos para que el bot no conteste al código
+                pedir(f"https://api.telegram.org/bot{token}/getUpdates", {"offset": respuesta[-1]["update_id"] + 1})
+                print("   Te he reconocido.")
+                return mensaje["from"]["id"]
+        print("   No veo ese código todavía.")
 
 
 def pedir_hoja():
     while True:
         url = input("3. Pega la dirección de tu Apps Script (acaba en /exec): ").strip()
+        if not (url.startswith("https://script.google.com/") and url.endswith("/exec")):
+            print("   Esa no es una dirección de Apps Script.")  # así la clave no va a otro sitio
+            continue
         clave = getpass.getpass("4. Pega la clave que te dio la función preparar (no se ve): ").strip()
         try:
             respuesta = pedir(url, {"accion": "ultimo", "clave": clave})
@@ -68,8 +74,9 @@ def main():
     print(f"5. Modelo de Ollama. Pulsa Enter para usar {MODELO_RECOMENDADO},")
     modelo = input("   o escribe otro (por ejemplo lfm3): ").strip() or MODELO_RECOMENDADO
     DATOS.mkdir(exist_ok=True)
-    archivo.write_text(json.dumps({"token": token, "mi_id": mi_id, "url": url, "clave": clave,
-                                   "modelo": modelo}, indent=2), encoding="utf-8")
+    # Se crea ya con permisos de solo tú (0o600)
+    with open(os.open(archivo, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w", encoding="utf-8") as f:
+        json.dump({"token": token, "mi_id": mi_id, "url": url, "clave": clave, "modelo": modelo}, f, indent=2)
     archivo.chmod(0o600)
     print("Configuración guardada en datos/config.json. No la compartas nunca.")
 

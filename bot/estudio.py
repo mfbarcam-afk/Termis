@@ -52,7 +52,6 @@ def sesiones_del_dia(huecos, dia):
 
 # Devuelve (plan, avisos). El plan es una lista de sesiones ordenadas por fecha
 def calcular(datos, hoy):
-    hechas = {(h["asignatura"], h["tarea"]) for h in datos["hechas"] if h["hecho"]}
     contestados = {h["fecha"] for h in datos["hechas"]}
     examenes = []
     for e in datos["examenes"]:
@@ -60,6 +59,10 @@ def calcular(datos, hoy):
         if fecha <= hoy:
             continue
         nombre = e["asignatura"]
+        # Lo estudiado para un examen anterior de la misma asignatura no cuenta para este
+        anterior = max((o["fecha"] for o in datos["examenes"]
+                        if o["asignatura"] == nombre and o["fecha"] < e["fecha"]), default="")
+        hechas = {(h["asignatura"], h["tarea"]) for h in datos["hechas"] if h["hecho"] and h["fecha"] > anterior}
         examenes.append({
             "nombre": nombre, "fecha": fecha, "repaso_desde": fecha - timedelta(days=DIAS_REPASO),
             "temas": [t for t in tareas(e) if (nombre, t) not in hechas],
@@ -196,8 +199,8 @@ def responder(plano, ahora):
         hechos = set(range(1, total + 1))
     elif palabra in ("no", "nada"):
         hechos = set()
-    elif re.fullmatch(r"\d(?:(?:\s*(?:,|y)\s*|\s+)\d)*", palabra):
-        hechos = {int(n) for n in re.findall(r"\d", palabra)}
+    elif re.fullmatch(r"\d{1,2}(?:(?:\s*(?:,|y)\s*|\s+)\d{1,2})*", palabra):
+        hechos = {int(n) for n in re.findall(r"\d+", palabra)}
         if not hechos <= set(range(1, total + 1)):
             return f"Solo hay {total}. Responde sí, no o los números que hiciste."
     else:

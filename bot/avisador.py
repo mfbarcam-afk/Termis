@@ -75,6 +75,7 @@ def main():
     proxima_consulta = 0
     reintento_estudio = 0
     reintento_entreno = 0
+    reintento_domingo = 0
     print("Avisador en marcha.")
     while True:
         try:
@@ -119,19 +120,20 @@ def main():
                 # Domingo a partir de las 19:00: resumen de la semana, una sola vez
                 marca = f"{ahora:%Y-%m-%d} domingo"
                 enviados = leer_enviados()
-                if ahora.weekday() == 6 and ahora.hour >= 19 and marca not in enviados:
-                    resumen = resumen_domingo(ahora)
+                if ahora.weekday() == 6 and ahora.hour >= 19 and marca not in enviados and time.time() >= reintento_domingo:
+                    reintento_domingo = time.time() + 600  # si falla, reintenta en 10 minutos
                     try:
-                        resumen += "\n\n" + entreno.informe(ahora)
+                        resumen = resumen_domingo(ahora)
+                        for parte, funcion in (("el entrenador", entreno.informe), ("los hábitos", habitos.para_domingo)):
+                            try:
+                                resumen += "\n\n" + funcion(ahora).strip()
+                            except Exception as error:
+                                print(f"Error en {parte}:", error)
+                        telegram(resumen.strip())
+                        enviados.add(marca)
+                        guardar_enviados(enviados, ahora)
                     except Exception as error:
-                        print("Error en el entrenador:", error)
-                    try:
-                        resumen += habitos.para_domingo(ahora)
-                    except Exception as error:
-                        print("Error en los hábitos:", error)
-                    telegram(resumen)
-                    enviados.add(marca)
-                    guardar_enviados(enviados, ahora)
+                        print("Error en el resumen del domingo:", error)
                 # Después del deporte pregunta cómo ha ido, una sola vez
                 marca = f"{ahora:%Y-%m-%d} entreno"
                 enviados = leer_enviados()

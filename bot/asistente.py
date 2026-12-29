@@ -53,14 +53,20 @@ def buscar_categoria(plano):
     return min(encontradas)[1] if encontradas else "otros"
 
 
+def a_numero(texto):
+    if re.fullmatch(r"\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?", texto):
+        texto = texto.replace(".", "")  # el punto separa los miles
+    return float(texto.replace(",", "."))
+
+
 # Devuelve (importe, trozo de la frase que ocupa) o (None, None)
 def buscar_importe(plano):
-    cifra = r"(\d+(?:[.,]\d{1,2})?)"
+    cifra = r"(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)"  # admite 1.200,50
     letra = r"\b(%s)\b" % "|".join(NUMEROS)
     for patron in (cifra + r"\s*" + MONEDA, letra + r"\s+" + MONEDA, r"(?<![\d:/])" + cifra + r"(?![\d:/])"):
         r = re.search(patron, plano)
         if r:
-            valor = NUMEROS[r[1]] if r[1] in NUMEROS else float(r[1].replace(",", "."))
+            valor = NUMEROS[r[1]] if r[1] in NUMEROS else a_numero(r[1])
             return valor, r.span()
     return None, None
 

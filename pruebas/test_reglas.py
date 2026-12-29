@@ -25,6 +25,11 @@ class Frases(unittest.TestCase):
         fecha, hora, texto, _ = frases.entender("mañana a las 9 llamar a casa", self.ahora)
         self.assertEqual((fecha, hora, texto), (date(2026, 1, 6), "09:00", "llamar a casa"))
 
+    def test_miles_con_punto(self):
+        self.assertEqual(asistente.buscar_importe("he cobrado 1.200 euros")[0], 1200)
+        self.assertEqual(asistente.buscar_importe("he pagado 1.250,50")[0], 1250.5)
+        self.assertEqual(asistente.buscar_importe("he pagado 12.50")[0], 12.5)
+
     def test_importe_y_categoria(self):
         self.assertEqual(asistente.buscar_importe("me he gastado 12,50 en una pizza")[0], 12.5)
         self.assertEqual(asistente.buscar_categoria("me he gastado 12 en una pizza"), "comida")
@@ -37,6 +42,15 @@ class Estudio(unittest.TestCase):
         plan, avisos = estudio.calcular(datos, date(2026, 1, 5))
         self.assertEqual(len(plan), 2)
         self.assertIn("no te cabe", avisos[0])
+
+
+    def test_parcial_y_final_no_comparten_temas(self):
+        datos = {"huecos": {"lunes": [["08:00", "12:00"]]},
+                 "hechas": [{"fecha": "2026-01-05", "asignatura": "A", "tarea": "Tema 1", "hecho": True}],
+                 "examenes": [{"asignatura": "A", "fecha": "2026-01-10", "temas": "1", "dificultad": 1},
+                              {"asignatura": "A", "fecha": "2026-06-10", "temas": "1", "dificultad": 1}]}
+        plan, _ = estudio.calcular(datos, date(2026, 1, 12))
+        self.assertIn("Tema 1", [s["tarea"] for s in plan])
 
 
 class Prediccion(unittest.TestCase):

@@ -41,11 +41,19 @@ cd jarvis-termux
 bash instalar.sh
 ```
 
-El instalador te pedirá el token, un mensaje a tu bot, la dirección `/exec`, la clave y el modelo. Al final descarga el modelo (entre 1 y 3 GB).
+El instalador te pedirá el token, que escribas un código a tu bot, la dirección `/exec`, la clave y el modelo. Al final descarga el modelo (entre 1 y 3 GB).
 
 ## 5. Comprueba
 
 Escribe `/ayuda` a tu bot.
+
+## Seguridad
+
+- No compartas la hoja con nadie: quien pueda editarla puede ver la clave.
+- No publiques capturas donde salgan el token, la clave, la dirección `/exec` o tus gastos.
+- **Si se filtra el token:** escribe `/revoke` a @BotFather.
+- **Si se filtra la clave:** en Apps Script, **Configuración del proyecto → Propiedades de la secuencia de comandos**, borra `CLAVE` y vuelve a ejecutar `preparar`.
+- En los dos casos, ejecuta después `python configurar.py` y `bash arrancar.sh`.
 
 ## Si algo falla
 
